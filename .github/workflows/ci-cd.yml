@@ -34,6 +34,7 @@ jobs:
             --build \
             --abort-on-container-exit \
             --exit-code-from playwright
+            
 
       # Step 4: Upload Playwright reports
       - name: Upload Playwright HTML Report
@@ -55,3 +56,8 @@ jobs:
       - name: Stop Docker containers
         if: always()
         run: docker compose down --remove-orphans
+
+      - name: 'notify vercel'
+        uses: 'vercel/repository-dispatch/actions/status@v1'
+        with:
+          name: Vercel - trustus3dindia: lint
