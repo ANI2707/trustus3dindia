@@ -34,7 +34,7 @@ export function Nav({ currentPage, setPage }) {
             <div style={{ width: 32, height: 32, borderRadius: 8, background: C.accent, display: "flex", alignItems: "center", justifyContent: "center" }}>
               {Icon.cube}
             </div>
-            <span style={{ color: C.white, fontWeight: 700, fontSize: 16 }}>Trustus<span style={{ color: C.accent }}>3D</span>India</span>
+            <span style={{ color: C.white, fontWeight: 700, fontSize: 16 }}>Trustus<span style={{ color: C.accent }}>3P</span>India</span>
           </button>
 
           {/* Desktop */}
