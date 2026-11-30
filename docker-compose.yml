@@ -1,0 +1,43 @@
+
+services:
+
+  # React application container
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: trustus3d-web
+
+    ports:
+      - "8080:80"
+
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+
+  # Playwright automation container
+  playwright:
+    build:
+      context: .
+      dockerfile: Dockerfile.playwright
+
+    container_name: trustus3d-playwright
+
+    depends_on:
+      web:
+        condition: service_healthy
+
+    environment:
+      BASE_URL: http://web
+      CI: "true"
+
+    command: ["npx", "playwright", "test"]
+
+    volumes:
+      - ./playwright-report:/app/playwright-report
+      - ./test-results:/app/test-results

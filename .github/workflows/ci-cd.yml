@@ -1,0 +1,57 @@
+
+name: Trustus3D CI Pipeline
+
+# Trigger workflow on every push and pull request
+on:
+  push:
+  pull_request:
+
+# Define jobs
+jobs:
+
+  build-and-test:
+
+    # GitHub-hosted machine
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Checkout repository
+      - name: Checkout source code
+        uses: actions/checkout@v4
+       
+
+      # Step 2: Display Docker versions
+      - name: Verify Docker
+        run: |
+          docker --version
+          docker compose version
+
+      # Step 3: Build and run React + Playwright containers
+      - name: Build and run Docker Compose tests
+        run: |
+          docker compose up \
+            --build \
+            --abort-on-container-exit \
+            --exit-code-from playwright
+
+      # Step 4: Upload Playwright reports
+      - name: Upload Playwright HTML Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-html-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+
+      # Step 5: Collect logs if something fails
+      - name: Docker logs
+        if: failure()
+        run: docker compose logs
+
+      # Step 6: Clean up containers
+      - name: Stop Docker containers
+        if: always()
+        run: docker compose down --remove-orphans
