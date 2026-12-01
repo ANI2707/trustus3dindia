@@ -57,7 +57,3 @@ jobs:
         if: always()
         run: docker compose down --remove-orphans
 
-      - name: 'notify vercel'
-        uses: 'vercel/repository-dispatch/actions/status@v1'
-        with:
-          name: Vercel - trustus3dindia: lint
