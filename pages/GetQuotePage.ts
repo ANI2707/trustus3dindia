@@ -42,7 +42,7 @@ export class GetQuotePage {
     });
 
     this.successHeading = page.getByRole("heading", {
-      name: "Quote request received!",
+      name: "Quote response received!",
     });
   }
 
